@@ -113,5 +113,14 @@
     @yield('content')
 </main>
 @stack('scripts')
+    <script>
+        document.addEventListener('click', (event) => {
+            const menu = document.querySelector('.jd-menu');
+
+            if (menu?.open && !menu.contains(event.target)) {
+                menu.open = false;
+            }
+        });
+    </script>
 </body>
 </html>
